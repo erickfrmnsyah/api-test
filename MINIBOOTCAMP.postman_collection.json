@@ -1,0 +1,142 @@
+{
+  "info": {
+    "_postman_id": "a31bad85-3b4d-4efb-91f3-cf58bdb53949",
+    "name": "MINIBOOTCAMP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47367768",
+    "_collection_link": "https://go.postman.co/collection/47367768-a31bad85-3b4d-4efb-91f3-cf58bdb53949?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Post Bank account data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code harus 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validasi kelengkapan Body Response\", function () {\r",
+              "    let jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.have.property(\"bank_account_number\");\r",
+              "    pm.expect(jsonData).to.have.property(\"bank_code\");\r",
+              "    pm.expect(jsonData).to.have.property(\"status\");\r",
+              "    pm.expect(jsonData).to.have.property(\"reference_id\");\r",
+              "    pm.expect(jsonData).to.have.property(\"created\");\r",
+              "    pm.expect(jsonData).to.have.property(\"updated\");\r",
+              "    pm.expect(jsonData).to.have.property(\"result\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validasi reference_id harus sama dengan request body\", function () {\r",
+              "    let jsonData = pm.response.json();\r",
+              "    let requestBody = JSON.parse(pm.request.body.raw);\r",
+              "    pm.expect(jsonData.reference_id).to.equal(requestBody.reference_id);\r",
+              "});\r",
+              "\r",
+              "let jsonData = pm.response.json();\r",
+              "pm.collectionVariables.set(\"auth_token\", jsonData.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Basic aWx1bWFfZGV2ZWxvcG1lbnRfRlg0ZjBNNXN4RGdrNXFGeVpuazYwWmVuZ0FmQTlvMzF4M2VjZDI5dmloamM0Vmh5SjhGY2xaaEhqanc6"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"bank_account_number\": \"12345670\",\n \"bank_code\": \"BCA\",\n \"given_name\": \"FIRA DIYANKA\",\n \"surname\": \"FIRA DIYANKA\",\n \"reference_id\": \"testing123-456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/v1.1/identity/bank_account_data_requests",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1.1",
+            "identity",
+            "bank_account_data_requests"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Bank account data",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic aWx1bWFfZGV2ZWxvcG1lbnRfRlg0ZjBNNXN4RGdrNXFGeVpuazYwWmVuZ0FmQTlvMzF4M2VjZDI5dmloamM0Vmh5SjhGY2xaaEhqanc6"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/v1.1/identity/bank_account_data_requests/{{auth_token}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1.1",
+            "identity",
+            "bank_account_data_requests",
+            "{{auth_token}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    },
+    {
+      "key": "auth_token",
+      "value": ""
+    }
+  ]
+}
