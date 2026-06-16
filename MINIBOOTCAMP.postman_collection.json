@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "a31bad85-3b4d-4efb-91f3-cf58bdb53949",
-    "name": "MINIBOOTCAMP",
+    "name": "Bank Acc",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "47367768",
     "_collection_link": "https://go.postman.co/collection/47367768-a31bad85-3b4d-4efb-91f3-cf58bdb53949?source=collection_link"
@@ -81,6 +81,35 @@
     },
     {
       "name": "Get Bank account data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code harus 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validasi kelengkapan Body Response\", function () {\r",
+              "    let jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.have.property(\"bank_account_number\");\r",
+              "    pm.expect(jsonData).to.have.property(\"bank_code\");\r",
+              "    pm.expect(jsonData).to.have.property(\"status\");\r",
+              "    pm.expect(jsonData).to.have.property(\"reference_id\");\r",
+              "    pm.expect(jsonData).to.have.property(\"created\");\r",
+              "    pm.expect(jsonData).to.have.property(\"updated\");\r",
+              "    pm.expect(jsonData).to.have.property(\"result\");\r",
+              "});\r",
+              "\r",
+              "let jsonData = pm.response.json();\r",
+              "pm.collectionVariables.set(\"auth_token\", jsonData.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [
